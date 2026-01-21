@@ -14,7 +14,7 @@ interface ResearchPageLayoutProps {
   icon: LucideIcon;
   titleKey: string;
   descriptionKey: string;
-  iconColor: string;
+  iconColor?: string;
   research: Research[];
   focusAreaKeys: string[];
 }
@@ -23,7 +23,6 @@ export const ResearchPageLayout = ({
   icon: Icon,
   titleKey,
   descriptionKey,
-  iconColor,
   research,
   focusAreaKeys,
 }: ResearchPageLayoutProps) => {
@@ -32,108 +31,109 @@ export const ResearchPageLayout = ({
 
   return (
     <Layout>
-      <section className="py-24 gradient-hero">
+      {/* Hero Section - Academic style */}
+      <section className="py-16 md:py-20 gradient-hero">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-3xl"
+            className="max-w-3xl mx-auto text-center"
           >
-            <Icon className={`w-16 h-16 ${iconColor} mb-6`} />
-            <span className="text-sand text-sm font-medium tracking-wider uppercase mb-4 block">
+            <Icon className="w-12 h-12 text-gold mx-auto mb-6" />
+            <span className="text-primary-foreground/70 text-xs tracking-widest uppercase">
               {t("researchPage.researchCategory")}
             </span>
-            <h1 className="heading-display text-primary-foreground mb-6">
+            <h1 className="heading-display text-primary-foreground mt-4 mb-6">
               {t(titleKey)}
             </h1>
-            <p className="text-body-large text-primary-foreground/85">
+            <div className="w-16 h-0.5 bg-gold mx-auto my-6" />
+            <p className="text-body-large text-primary-foreground/85 max-w-2xl mx-auto">
               {t(descriptionKey)}
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-20 bg-background">
+      {/* Focus Areas - Clean grid */}
+      <section className="py-16 bg-background border-b border-border">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-12"
+            className="text-center mb-10"
           >
-            <h2 className="heading-section text-foreground mb-4">
-              {t("researchPage.focusAreas")}
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl">
+            <span className="category-tag">{t("researchPage.focusAreas")}</span>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
               {t("researchPage.focusAreasDescription")}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="flex flex-wrap justify-center gap-3">
             {focusAreaKeys.map((areaKey, index) => (
-              <motion.div
+              <motion.span
                 key={areaKey}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="bg-secondary px-6 py-4 rounded-lg flex items-center gap-3"
+                transition={{ duration: 0.3, delay: index * 0.03 }}
+                className="px-4 py-2 bg-secondary text-foreground text-sm border border-border"
               >
-                <ArrowRight className={`w-4 h-4 text-primary flex-shrink-0 ${isRTL ? 'rotate-180' : ''}`} />
-                <span className="text-foreground font-medium">{t(areaKey)}</span>
-              </motion.div>
+                {t(areaKey)}
+              </motion.span>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 gradient-subtle">
+      {/* Research Papers - List style like Arab Media Society */}
+      <section className="py-16 bg-secondary">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-12"
+            className="text-center mb-10"
           >
-            <h2 className="heading-section text-foreground mb-4">
-              {t("researchPage.latestResearch")}
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl">
+            <span className="category-tag">{t("researchPage.latestResearch")}</span>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
               {t("researchPage.latestResearchDescription")}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="max-w-4xl mx-auto space-y-0 border-t border-border">
             {research.map((item, index) => (
               <motion.article
                 key={item.titleKey}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group cursor-pointer bg-card rounded-lg overflow-hidden border border-border hover-lift"
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="article-card group cursor-pointer"
               >
-                <div className="overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={t(item.titleKey)}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Calendar size={14} />
-                      {t(item.dateKey)}
-                    </span>
+                <div className="flex flex-col md:flex-row gap-6">
+                  <div className="md:w-40 flex-shrink-0">
+                    <img
+                      src={item.image}
+                      alt={t(item.titleKey)}
+                      className="w-full h-28 md:h-full object-cover"
+                    />
                   </div>
-                  <h3 className="font-serif text-xl font-medium text-foreground group-hover:text-primary transition-colors mb-3">
-                    {t(item.titleKey)}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">{t(item.excerptKey)}</p>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2 text-xs text-muted-foreground">
+                      <Calendar size={12} />
+                      <span>{t(item.dateKey)}</span>
+                    </div>
+                    <h3 className="font-serif text-lg font-medium text-foreground group-hover:text-primary transition-colors mb-2">
+                      {t(item.titleKey)}
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {t(item.excerptKey)}
+                    </p>
+                  </div>
                 </div>
               </motion.article>
             ))}

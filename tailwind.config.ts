@@ -68,10 +68,13 @@ export default {
         terracotta: "hsl(var(--terracotta))",
         earth: "hsl(var(--earth))",
         sage: "hsl(var(--sage))",
+        maroon: "hsl(var(--maroon))",
+        gold: "hsl(var(--gold))",
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        serif: ['Crimson Pro', 'Noto Naskh Arabic', 'serif'],
+        sans: ['Source Sans 3', 'Noto Naskh Arabic', 'sans-serif'],
+        arabic: ['Noto Naskh Arabic', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

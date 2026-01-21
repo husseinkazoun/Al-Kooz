@@ -1,106 +1,106 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Al Kooz - Earth & Intellect Theme */
-    --background: 40 25% 97%;
-    --foreground: 30 15% 12%;
+    /* Academic Journal Theme - Inspired by Arab Media Society */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 15%;
 
-    --card: 40 20% 99%;
-    --card-foreground: 30 15% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 30 15% 12%;
+    --popover-foreground: 0 0% 15%;
 
-    /* Deep olive - intellectual, grounded */
-    --primary: 75 35% 25%;
-    --primary-foreground: 40 25% 97%;
+    /* Deep burgundy/maroon - academic, scholarly */
+    --primary: 0 45% 35%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Warm sand - agricultural warmth */
-    --secondary: 38 30% 88%;
-    --secondary-foreground: 30 15% 12%;
+    /* Warm cream - paper-like */
+    --secondary: 40 30% 96%;
+    --secondary-foreground: 0 0% 15%;
 
-    --muted: 40 15% 92%;
-    --muted-foreground: 30 10% 45%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 0 0% 45%;
 
-    /* Terracotta accent - heritage */
-    --accent: 18 55% 45%;
-    --accent-foreground: 40 25% 97%;
+    /* Gold accent - traditional, regal */
+    --accent: 38 70% 45%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
-    --ring: 75 35% 25%;
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 0 45% 35%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
     /* Custom colors */
-    --olive: 75 35% 25%;
-    --olive-light: 75 25% 35%;
-    --sand: 38 35% 85%;
-    --sand-light: 40 30% 95%;
-    --terracotta: 18 55% 45%;
-    --earth: 30 20% 20%;
-    --sage: 90 15% 60%;
+    --olive: 75 25% 30%;
+    --olive-light: 75 20% 40%;
+    --sand: 38 30% 88%;
+    --sand-light: 40 25% 95%;
+    --terracotta: 15 50% 45%;
+    --earth: 25 20% 22%;
+    --sage: 90 12% 55%;
+    --maroon: 0 45% 35%;
+    --gold: 38 70% 45%;
     
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(75 35% 25% / 0.95), hsl(30 20% 20% / 0.9));
-    --gradient-subtle: linear-gradient(180deg, hsl(40 25% 97%), hsl(40 20% 93%));
-    --gradient-card: linear-gradient(145deg, hsl(40 20% 99%), hsl(38 30% 95%));
+    /* Gradients - more subtle, academic */
+    --gradient-hero: linear-gradient(180deg, hsl(0 45% 35% / 0.97), hsl(25 20% 22% / 0.95));
+    --gradient-subtle: linear-gradient(180deg, hsl(40 30% 96%), hsl(0 0% 100%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(40 20% 98%));
 
-    --sidebar-background: 40 20% 96%;
-    --sidebar-foreground: 30 15% 12%;
-    --sidebar-primary: 75 35% 25%;
-    --sidebar-primary-foreground: 40 25% 97%;
-    --sidebar-accent: 38 30% 88%;
-    --sidebar-accent-foreground: 30 15% 12%;
-    --sidebar-border: 40 20% 85%;
-    --sidebar-ring: 75 35% 25%;
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-primary: 0 45% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 30% 94%;
+    --sidebar-accent-foreground: 0 0% 15%;
+    --sidebar-border: 40 15% 88%;
+    --sidebar-ring: 0 45% 35%;
   }
 
   .dark {
-    --background: 30 15% 8%;
-    --foreground: 40 20% 92%;
+    --background: 0 0% 8%;
+    --foreground: 40 15% 90%;
 
-    --card: 30 15% 10%;
-    --card-foreground: 40 20% 92%;
+    --card: 0 0% 10%;
+    --card-foreground: 40 15% 90%;
 
-    --popover: 30 15% 10%;
-    --popover-foreground: 40 20% 92%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 40 15% 90%;
 
-    --primary: 75 30% 50%;
-    --primary-foreground: 30 15% 8%;
+    --primary: 0 40% 55%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 30 15% 18%;
-    --secondary-foreground: 40 20% 92%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 15% 90%;
 
-    --muted: 30 15% 18%;
-    --muted-foreground: 40 15% 55%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 40 10% 55%;
 
-    --accent: 18 55% 55%;
-    --accent-foreground: 30 15% 8%;
+    --accent: 38 65% 55%;
+    --accent-foreground: 0 0% 8%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 40 20% 92%;
+    --destructive-foreground: 40 15% 90%;
 
-    --border: 30 15% 20%;
-    --input: 30 15% 20%;
-    --ring: 75 30% 50%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 40% 55%;
 
-    --sidebar-background: 30 15% 10%;
-    --sidebar-foreground: 40 20% 92%;
-    --sidebar-primary: 75 30% 50%;
-    --sidebar-primary-foreground: 30 15% 8%;
-    --sidebar-accent: 30 15% 18%;
-    --sidebar-accent-foreground: 40 20% 92%;
-    --sidebar-border: 30 15% 20%;
-    --sidebar-ring: 75 30% 50%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 15% 90%;
+    --sidebar-primary: 0 40% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 15% 90%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 0 40% 55%;
   }
 }
 
@@ -111,16 +111,21 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
   }
 
-  /* RTL Support for Arabic */
+  /* RTL Support for Arabic - Noto Naskh for Levantine feel */
   html[dir="rtl"] body {
-    font-family: 'Cairo', 'Inter', sans-serif;
+    font-family: 'Noto Naskh Arabic', 'Source Sans 3', serif;
+    line-height: 1.9;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   html[dir="rtl"] h1,
@@ -129,33 +134,37 @@
   html[dir="rtl"] h4,
   html[dir="rtl"] h5,
   html[dir="rtl"] h6 {
-    font-family: 'Cairo', serif;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-weight: 700;
+    letter-spacing: 0;
   }
 }
 
 @layer components {
   .heading-display {
-    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight;
-    font-family: 'Cormorant Garamond', serif;
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight;
+    font-family: 'Crimson Pro', serif;
   }
 
   html[dir="rtl"] .heading-display {
-    font-family: 'Cairo', serif;
+    font-family: 'Noto Naskh Arabic', serif;
+    @apply text-3xl md:text-4xl lg:text-5xl;
   }
 
   .heading-section {
-    @apply text-3xl md:text-4xl font-medium;
-    font-family: 'Cormorant Garamond', serif;
+    @apply text-2xl md:text-3xl font-medium;
+    font-family: 'Crimson Pro', serif;
   }
 
   html[dir="rtl"] .heading-section {
-    font-family: 'Cairo', serif;
+    font-family: 'Noto Naskh Arabic', serif;
   }
 
   .text-body-large {
-    @apply text-lg md:text-xl leading-relaxed;
+    @apply text-lg leading-relaxed;
   }
 
+  /* Academic journal-style gradient - subtle */
   .gradient-hero {
     background: var(--gradient-hero);
   }
@@ -169,11 +178,36 @@
   }
 
   .hover-lift {
-    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg;
+    @apply transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  /* Academic underline style */
+  .academic-underline {
+    @apply relative inline-block;
+  }
+
+  .academic-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary/30;
+  }
+
+  /* Separator line - journal style */
+  .journal-separator {
+    @apply w-16 h-0.5 bg-primary/40 mx-auto my-6;
   }
 
   /* RTL-specific utilities */
   html[dir="rtl"] .font-serif {
-    font-family: 'Cairo', serif;
+    font-family: 'Noto Naskh Arabic', serif;
+  }
+
+  /* Article card style - clean academic look */
+  .article-card {
+    @apply bg-card border-b border-border py-6 hover:bg-muted/30 transition-colors;
+  }
+
+  /* Category tag - journal style */
+  .category-tag {
+    @apply text-xs font-medium uppercase tracking-wider text-primary border border-primary/30 px-2 py-0.5;
   }
 }
