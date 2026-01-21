@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    /* Terracotta & Sage Theme - Contemporary & Rooted */
-    --background: 40 20% 98%;
-    --foreground: 20 10% 15%;
+    /* Original Burgundy/Maroon Theme - Academic & Professional */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 20 10% 15%;
+    --card-foreground: 0 0% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 10% 15%;
+    --popover-foreground: 0 0% 15%;
 
-    /* Terracotta - warm, earthy primary */
-    --primary: 18 45% 56%;
+    /* Deep burgundy/maroon - academic, scholarly */
+    --primary: 0 45% 35%;
     --primary-foreground: 0 0% 100%;
 
-    /* Warm cream background */
+    /* Warm cream - paper-like */
     --secondary: 40 30% 96%;
-    --secondary-foreground: 20 10% 15%;
+    --secondary-foreground: 0 0% 15%;
 
-    --muted: 40 15% 93%;
-    --muted-foreground: 20 5% 45%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 0 0% 45%;
 
-    /* Sage green accent */
-    --accent: 120 18% 48%;
+    /* Gold accent - traditional, regal */
+    --accent: 38 70% 45%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -34,77 +34,76 @@
 
     --border: 40 15% 88%;
     --input: 40 15% 88%;
-    --ring: 18 45% 56%;
+    --ring: 0 45% 35%;
 
     --radius: 0.5rem;
 
-    /* Custom colors - Terracotta & Sage */
-    --terracotta: 18 45% 56%;
-    --terracotta-dark: 18 50% 42%;
-    --sage: 120 18% 48%;
-    --sage-light: 120 15% 65%;
-    --earth: 25 15% 20%;
+    /* Custom colors */
+    --olive: 75 25% 30%;
+    --olive-light: 75 20% 40%;
     --sand: 38 30% 88%;
     --sand-light: 40 25% 95%;
+    --terracotta: 15 50% 45%;
+    --terracotta-dark: 15 55% 35%;
+    --earth: 25 20% 22%;
+    --sage: 90 12% 55%;
+    --sage-light: 90 10% 70%;
     --cream: 40 30% 97%;
-    --gold: 38 65% 50%;
-    --maroon: 18 45% 56%;
-    --olive: 90 15% 40%;
-    --olive-light: 90 12% 55%;
+    --maroon: 0 45% 35%;
+    --gold: 38 70% 45%;
 
-    /* Gradients - warm and contemporary */
-    --gradient-hero: linear-gradient(135deg, hsl(18 45% 56% / 0.97), hsl(25 15% 20% / 0.95));
+    /* Gradients - elegant academic */
+    --gradient-hero: linear-gradient(135deg, hsl(0 45% 35% / 0.97), hsl(25 20% 22% / 0.95));
     --gradient-subtle: linear-gradient(180deg, hsl(40 30% 96%), hsl(0 0% 100%));
     --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(40 20% 98%));
-    --gradient-sage: linear-gradient(135deg, hsl(120 18% 48% / 0.1), hsl(120 15% 65% / 0.05));
 
     --sidebar-background: 40 20% 97%;
-    --sidebar-foreground: 20 10% 15%;
-    --sidebar-primary: 18 45% 56%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-primary: 0 45% 35%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 40 30% 94%;
-    --sidebar-accent-foreground: 20 10% 15%;
+    --sidebar-accent-foreground: 0 0% 15%;
     --sidebar-border: 40 15% 88%;
-    --sidebar-ring: 18 45% 56%;
+    --sidebar-ring: 0 45% 35%;
   }
 
   .dark {
-    --background: 20 10% 8%;
-    --foreground: 40 15% 92%;
+    --background: 0 0% 8%;
+    --foreground: 40 15% 90%;
 
-    --card: 20 10% 10%;
-    --card-foreground: 40 15% 92%;
+    --card: 0 0% 10%;
+    --card-foreground: 40 15% 90%;
 
-    --popover: 20 10% 10%;
-    --popover-foreground: 40 15% 92%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 40 15% 90%;
 
-    --primary: 18 40% 60%;
+    --primary: 0 40% 55%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 20 8% 15%;
-    --secondary-foreground: 40 15% 92%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 15% 90%;
 
-    --muted: 20 8% 18%;
+    --muted: 0 0% 18%;
     --muted-foreground: 40 10% 55%;
 
-    --accent: 120 20% 55%;
+    --accent: 38 65% 55%;
     --accent-foreground: 0 0% 8%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 40 15% 92%;
+    --destructive-foreground: 40 15% 90%;
 
-    --border: 20 8% 20%;
-    --input: 20 8% 20%;
-    --ring: 18 40% 60%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 40% 55%;
 
-    --sidebar-background: 20 10% 10%;
-    --sidebar-foreground: 40 15% 92%;
-    --sidebar-primary: 18 40% 60%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 15% 90%;
+    --sidebar-primary: 0 40% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 20 8% 15%;
-    --sidebar-accent-foreground: 40 15% 92%;
-    --sidebar-border: 20 8% 20%;
-    --sidebar-ring: 18 40% 60%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 15% 90%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 0 40% 55%;
   }
 }
 
@@ -169,7 +168,7 @@
     font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
   }
 
-  /* Contemporary gradient hero */
+  /* Elegant gradient hero */
   .gradient-hero {
     background: var(--gradient-hero);
   }
@@ -178,31 +177,28 @@
     background: var(--gradient-subtle);
   }
 
-  .gradient-sage {
-    background: var(--gradient-sage);
-  }
-
+  /* Professional glass card */
   .glass-card {
-    @apply backdrop-blur-md bg-card/90 border border-border/50 shadow-lg;
+    @apply bg-card border border-border shadow-sm hover:shadow-md transition-shadow duration-300;
   }
 
   .hover-lift {
-    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl;
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg;
   }
 
-  /* Modern underline style */
-  .modern-underline {
+  /* Elegant underline style */
+  .elegant-underline {
     @apply relative inline-block;
   }
 
-  .modern-underline::after {
+  .elegant-underline::after {
     content: '';
-    @apply absolute bottom-0 left-0 w-full h-1 bg-accent/60 rounded-full;
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-gold/60;
   }
 
-  /* Separator line - contemporary style */
+  /* Separator line - professional style */
   .section-separator {
-    @apply w-20 h-1 bg-gradient-to-r from-primary to-accent rounded-full mx-auto my-8;
+    @apply w-16 h-0.5 bg-primary/40 mx-auto my-8;
   }
 
   /* RTL-specific utilities */
@@ -210,36 +206,46 @@
     font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
   }
 
-  /* Article card style - modern look */
+  /* Professional article card */
   .article-card {
-    @apply bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-lg transition-all duration-300;
+    @apply bg-card border border-border overflow-hidden hover:shadow-md transition-all duration-300;
   }
 
-  /* Category tag - pill style */
+  /* Category tag - professional pill style */
   .category-tag {
-    @apply text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1.5 rounded-full;
+    @apply text-xs font-semibold uppercase tracking-wider text-primary border border-primary/30 px-3 py-1.5 rounded-sm;
   }
 
-  /* Bento grid item */
+  /* Professional card container */
+  .pro-card {
+    @apply bg-card border border-border p-6 md:p-8 hover:shadow-md hover:border-primary/20 transition-all duration-300 rounded-xl;
+  }
+
+  /* Bento grid item - professional modern style */
   .bento-item {
-    @apply bg-card rounded-2xl border border-border/50 p-6 md:p-8 hover:shadow-xl transition-all duration-300;
+    @apply bg-card border border-border p-8 md:p-10 rounded-xl hover:shadow-lg hover:border-primary/30 transition-all duration-300;
+  }
+
+  /* Professional section container */
+  .section-container {
+    @apply bg-card border border-border rounded-xl p-8 md:p-12 shadow-sm;
   }
 
   /* Feature pill */
   .feature-pill {
-    @apply inline-flex items-center gap-2 px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium;
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-gold/10 text-gold rounded-sm text-sm font-medium border border-gold/20;
   }
 
   /* Button styles */
   .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6 py-3 rounded-lg transition-all duration-200;
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6 py-3 transition-all duration-200;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 font-semibold px-6 py-3 rounded-lg border border-border transition-all duration-200;
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 font-semibold px-6 py-3 border border-border transition-all duration-200;
   }
 
   .btn-ghost {
-    @apply text-foreground hover:bg-muted font-medium px-4 py-2 rounded-lg transition-all duration-200;
+    @apply text-foreground hover:bg-muted font-medium px-4 py-2 transition-all duration-200;
   }
 }
