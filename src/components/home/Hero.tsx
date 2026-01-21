@@ -2,8 +2,11 @@ import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export const Hero = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="relative min-h-[90vh] flex items-center gradient-hero overflow-hidden">
       {/* Decorative elements */}
@@ -20,7 +23,7 @@ export const Hero = () => {
             transition={{ duration: 0.6 }}
             className="inline-block text-sand text-sm md:text-base font-medium tracking-wider uppercase mb-6"
           >
-            Investing in Knowledge, Harnessing Our Legacies
+            {t("hero.tagline")}
           </motion.span>
 
           <motion.h1
@@ -29,8 +32,8 @@ export const Hero = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="heading-display text-primary-foreground mb-6"
           >
-            A New Space for{" "}
-            <span className="italic">Critical Knowledge</span>
+            {t("hero.title")}{" "}
+            <span className="italic">{t("hero.titleHighlight")}</span>
           </motion.h1>
 
           <motion.p
@@ -39,9 +42,7 @@ export const Hero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-body-large text-primary-foreground/85 mb-10 max-w-2xl"
           >
-            We are an initiative of independent researchers and cultural actors 
-            dedicated to the critical production of knowledge—structured, factual, 
-            and methodologically sound, yet accessible and diverse in expression.
+            {t("hero.description")}
           </motion.p>
 
           <motion.div
@@ -51,10 +52,10 @@ export const Hero = () => {
             className="flex flex-wrap gap-4"
           >
             <Button asChild size="lg" variant="secondary" className="font-medium">
-              <Link to="/about">Discover Our Mission</Link>
+              <Link to="/about">{t("hero.discoverMission")}</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-medium">
-              <Link to="/contact">Get in Touch</Link>
+              <Link to="/contact">{t("hero.getInTouch")}</Link>
             </Button>
           </motion.div>
         </div>

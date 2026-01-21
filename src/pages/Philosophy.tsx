@@ -2,50 +2,19 @@ import { BookOpen } from "lucide-react";
 import { ResearchPageLayout } from "@/components/research/ResearchPageLayout";
 
 const philosophyResearch = [
-  {
-    title: "The Land and the Idea: Cultivation as Heritage",
-    date: "January 2026",
-    excerpt: "Understanding how agriculture and culture define our collective wealth and identity.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
-  },
-  {
-    title: "Existential Foundations of Regional Identity",
-    date: "December 2025",
-    excerpt: "Exploring the philosophical roots that shape collective consciousness and community bonds.",
-    image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80",
-  },
-  {
-    title: "Ethics of Inheritance: Responsibility Across Generations",
-    date: "November 2025",
-    excerpt: "Examining our moral obligations to preserve and activate cultural legacies.",
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80",
-  },
+  { titleKey: "philosophy.research1.title", dateKey: "philosophy.research1.date", excerptKey: "philosophy.research1.excerpt", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" },
+  { titleKey: "philosophy.research2.title", dateKey: "philosophy.research2.date", excerptKey: "philosophy.research2.excerpt", image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80" },
+  { titleKey: "philosophy.research3.title", dateKey: "philosophy.research3.date", excerptKey: "philosophy.research3.excerpt", image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80" },
 ];
 
-const focusAreas = [
-  "Conceptual Foundations",
-  "Ethical Frameworks",
-  "Existential Philosophy",
-  "Identity & Land",
-  "Cultural Epistemology",
-  "Generational Responsibility",
-  "Critical Theory",
-  "Phenomenology of Place",
-  "Heritage Ethics",
+const focusAreaKeys = [
+  "philosophy.focusAreas.conceptualFoundations", "philosophy.focusAreas.ethicalFrameworks", "philosophy.focusAreas.existentialPhilosophy",
+  "philosophy.focusAreas.identityLand", "philosophy.focusAreas.culturalEpistemology", "philosophy.focusAreas.generationalResponsibility",
+  "philosophy.focusAreas.criticalTheory", "philosophy.focusAreas.phenomenologyPlace", "philosophy.focusAreas.heritageEthics",
 ];
 
-const Philosophy = () => {
-  return (
-    <ResearchPageLayout
-      icon={BookOpen}
-      title="Philosophy"
-      subtitle="Research Category"
-      description="Investigating the conceptual, ethical, and existential foundations that shape our societies and their critical relation to land, identity, and the future."
-      iconColor="text-sand"
-      research={philosophyResearch}
-      focusAreas={focusAreas}
-    />
-  );
-};
+const Philosophy = () => (
+  <ResearchPageLayout icon={BookOpen} titleKey="philosophy.title" descriptionKey="philosophy.description" iconColor="text-sand" research={philosophyResearch} focusAreaKeys={focusAreaKeys} />
+);
 
 export default Philosophy;

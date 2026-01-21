@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import logo from "@/assets/al-kooz-logo.jpg";
 
 export const Footer = () => {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-primary text-primary-foreground py-16">
       <div className="container mx-auto px-4 md:px-6">
@@ -13,28 +16,27 @@ export const Footer = () => {
               <span className="font-serif text-2xl font-semibold">Al Kooz</span>
             </div>
             <p className="text-primary-foreground/80 leading-relaxed max-w-md">
-              Investing in Knowledge, Harnessing Our Legacies. A new space for critical 
-              knowledge production—structured, factual, and accessible.
+              {t("footer.tagline")}
             </p>
           </div>
 
           {/* Research Areas */}
           <div>
-            <h4 className="font-serif text-lg font-medium mb-4">Research Areas</h4>
+            <h4 className="font-serif text-lg font-medium mb-4">{t("footer.researchAreas")}</h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/philosophy" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">
-                  Philosophy
+                  {t("nav.philosophy")}
                 </Link>
               </li>
               <li>
                 <Link to="/agriculture-environment" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">
-                  Agriculture & Environment
+                  {t("nav.agricultureEnvironment")}
                 </Link>
               </li>
               <li>
                 <Link to="/strategy-security" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">
-                  Strategy & Security
+                  {t("nav.strategySecurity")}
                 </Link>
               </li>
             </ul>
@@ -42,16 +44,16 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif text-lg font-medium mb-4">Quick Links</h4>
+            <h4 className="font-serif text-lg font-medium mb-4">{t("footer.quickLinks")}</h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/about" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">
-                  About Us
+                  {t("footer.aboutUs")}
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">
-                  Contact
+                  {t("nav.contact")}
                 </Link>
               </li>
             </ul>
@@ -59,7 +61,7 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-primary-foreground/20 mt-12 pt-8 text-center text-primary-foreground/60 text-sm">
-          © {new Date().getFullYear()} Al Kooz. All rights reserved.
+          {t("footer.copyright", { year: new Date().getFullYear() })}
         </div>
       </div>
     </footer>
