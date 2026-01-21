@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    /* Academic Journal Theme - Inspired by Arab Media Society */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 15%;
+    /* Terracotta & Sage Theme - Contemporary & Rooted */
+    --background: 40 20% 98%;
+    --foreground: 20 10% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 15%;
+    --card-foreground: 20 10% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 15%;
+    --popover-foreground: 20 10% 15%;
 
-    /* Deep burgundy/maroon - academic, scholarly */
-    --primary: 0 45% 35%;
+    /* Terracotta - warm, earthy primary */
+    --primary: 18 45% 56%;
     --primary-foreground: 0 0% 100%;
 
-    /* Warm cream - paper-like */
+    /* Warm cream background */
     --secondary: 40 30% 96%;
-    --secondary-foreground: 0 0% 15%;
+    --secondary-foreground: 20 10% 15%;
 
-    --muted: 40 20% 94%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 40 15% 93%;
+    --muted-foreground: 20 5% 45%;
 
-    /* Gold accent - traditional, regal */
-    --accent: 38 70% 45%;
+    /* Sage green accent */
+    --accent: 120 18% 48%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -34,73 +34,77 @@
 
     --border: 40 15% 88%;
     --input: 40 15% 88%;
-    --ring: 0 45% 35%;
+    --ring: 18 45% 56%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
 
-    /* Custom colors */
-    --olive: 75 25% 30%;
-    --olive-light: 75 20% 40%;
+    /* Custom colors - Terracotta & Sage */
+    --terracotta: 18 45% 56%;
+    --terracotta-dark: 18 50% 42%;
+    --sage: 120 18% 48%;
+    --sage-light: 120 15% 65%;
+    --earth: 25 15% 20%;
     --sand: 38 30% 88%;
     --sand-light: 40 25% 95%;
-    --terracotta: 15 50% 45%;
-    --earth: 25 20% 22%;
-    --sage: 90 12% 55%;
-    --maroon: 0 45% 35%;
-    --gold: 38 70% 45%;
-    
-    /* Gradients - more subtle, academic */
-    --gradient-hero: linear-gradient(180deg, hsl(0 45% 35% / 0.97), hsl(25 20% 22% / 0.95));
+    --cream: 40 30% 97%;
+    --gold: 38 65% 50%;
+    --maroon: 18 45% 56%;
+    --olive: 90 15% 40%;
+    --olive-light: 90 12% 55%;
+
+    /* Gradients - warm and contemporary */
+    --gradient-hero: linear-gradient(135deg, hsl(18 45% 56% / 0.97), hsl(25 15% 20% / 0.95));
     --gradient-subtle: linear-gradient(180deg, hsl(40 30% 96%), hsl(0 0% 100%));
     --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(40 20% 98%));
+    --gradient-sage: linear-gradient(135deg, hsl(120 18% 48% / 0.1), hsl(120 15% 65% / 0.05));
 
     --sidebar-background: 40 20% 97%;
-    --sidebar-foreground: 0 0% 15%;
-    --sidebar-primary: 0 45% 35%;
+    --sidebar-foreground: 20 10% 15%;
+    --sidebar-primary: 18 45% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 40 30% 94%;
-    --sidebar-accent-foreground: 0 0% 15%;
+    --sidebar-accent-foreground: 20 10% 15%;
     --sidebar-border: 40 15% 88%;
-    --sidebar-ring: 0 45% 35%;
+    --sidebar-ring: 18 45% 56%;
   }
 
   .dark {
-    --background: 0 0% 8%;
-    --foreground: 40 15% 90%;
+    --background: 20 10% 8%;
+    --foreground: 40 15% 92%;
 
-    --card: 0 0% 10%;
-    --card-foreground: 40 15% 90%;
+    --card: 20 10% 10%;
+    --card-foreground: 40 15% 92%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 40 15% 90%;
+    --popover: 20 10% 10%;
+    --popover-foreground: 40 15% 92%;
 
-    --primary: 0 40% 55%;
+    --primary: 18 40% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 40 15% 90%;
+    --secondary: 20 8% 15%;
+    --secondary-foreground: 40 15% 92%;
 
-    --muted: 0 0% 18%;
+    --muted: 20 8% 18%;
     --muted-foreground: 40 10% 55%;
 
-    --accent: 38 65% 55%;
+    --accent: 120 20% 55%;
     --accent-foreground: 0 0% 8%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 40 15% 90%;
+    --destructive-foreground: 40 15% 92%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 0 40% 55%;
+    --border: 20 8% 20%;
+    --input: 20 8% 20%;
+    --ring: 18 40% 60%;
 
-    --sidebar-background: 0 0% 10%;
-    --sidebar-foreground: 40 15% 90%;
-    --sidebar-primary: 0 40% 55%;
+    --sidebar-background: 20 10% 10%;
+    --sidebar-foreground: 40 15% 92%;
+    --sidebar-primary: 18 40% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 40 15% 90%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 0 40% 55%;
+    --sidebar-accent: 20 8% 15%;
+    --sidebar-accent-foreground: 40 15% 92%;
+    --sidebar-border: 20 8% 20%;
+    --sidebar-ring: 18 40% 60%;
   }
 }
 
@@ -111,21 +115,21 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
     font-size: 16px;
     line-height: 1.7;
   }
 
-  /* RTL Support for Arabic - Noto Naskh for Levantine feel */
+  /* RTL Support for Arabic */
   html[dir="rtl"] body {
-    font-family: 'Noto Naskh Arabic', 'Source Sans 3', serif;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
     line-height: 1.9;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Crimson Pro', serif;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
 
   html[dir="rtl"] h1,
@@ -134,7 +138,7 @@
   html[dir="rtl"] h4,
   html[dir="rtl"] h5,
   html[dir="rtl"] h6 {
-    font-family: 'Noto Naskh Arabic', serif;
+    font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
     font-weight: 700;
     letter-spacing: 0;
   }
@@ -142,29 +146,30 @@
 
 @layer components {
   .heading-display {
-    @apply text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight;
-    font-family: 'Crimson Pro', serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
   }
 
   html[dir="rtl"] .heading-display {
-    font-family: 'Noto Naskh Arabic', serif;
+    font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
     @apply text-3xl md:text-4xl lg:text-5xl;
   }
 
   .heading-section {
-    @apply text-2xl md:text-3xl font-medium;
-    font-family: 'Crimson Pro', serif;
+    @apply text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
   }
 
   html[dir="rtl"] .heading-section {
-    font-family: 'Noto Naskh Arabic', serif;
+    font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
   }
 
   .text-body-large {
-    @apply text-lg leading-relaxed;
+    @apply text-lg md:text-xl leading-relaxed;
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
   }
 
-  /* Academic journal-style gradient - subtle */
+  /* Contemporary gradient hero */
   .gradient-hero {
     background: var(--gradient-hero);
   }
@@ -173,41 +178,68 @@
     background: var(--gradient-subtle);
   }
 
+  .gradient-sage {
+    background: var(--gradient-sage);
+  }
+
   .glass-card {
-    @apply backdrop-blur-sm bg-card/80 border border-border/50 shadow-sm;
+    @apply backdrop-blur-md bg-card/90 border border-border/50 shadow-lg;
   }
 
   .hover-lift {
-    @apply transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md;
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl;
   }
 
-  /* Academic underline style */
-  .academic-underline {
+  /* Modern underline style */
+  .modern-underline {
     @apply relative inline-block;
   }
 
-  .academic-underline::after {
+  .modern-underline::after {
     content: '';
-    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary/30;
+    @apply absolute bottom-0 left-0 w-full h-1 bg-accent/60 rounded-full;
   }
 
-  /* Separator line - journal style */
-  .journal-separator {
-    @apply w-16 h-0.5 bg-primary/40 mx-auto my-6;
+  /* Separator line - contemporary style */
+  .section-separator {
+    @apply w-20 h-1 bg-gradient-to-r from-primary to-accent rounded-full mx-auto my-8;
   }
 
   /* RTL-specific utilities */
-  html[dir="rtl"] .font-serif {
-    font-family: 'Noto Naskh Arabic', serif;
+  html[dir="rtl"] .font-sans {
+    font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
   }
 
-  /* Article card style - clean academic look */
+  /* Article card style - modern look */
   .article-card {
-    @apply bg-card border-b border-border py-6 hover:bg-muted/30 transition-colors;
+    @apply bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-lg transition-all duration-300;
   }
 
-  /* Category tag - journal style */
+  /* Category tag - pill style */
   .category-tag {
-    @apply text-xs font-medium uppercase tracking-wider text-primary border border-primary/30 px-2 py-0.5;
+    @apply text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1.5 rounded-full;
+  }
+
+  /* Bento grid item */
+  .bento-item {
+    @apply bg-card rounded-2xl border border-border/50 p-6 md:p-8 hover:shadow-xl transition-all duration-300;
+  }
+
+  /* Feature pill */
+  .feature-pill {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6 py-3 rounded-lg transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 font-semibold px-6 py-3 rounded-lg border border-border transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-foreground hover:bg-muted font-medium px-4 py-2 rounded-lg transition-all duration-200;
   }
 }

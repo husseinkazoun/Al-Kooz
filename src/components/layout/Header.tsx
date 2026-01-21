@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,9 +8,18 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navLinks = [
     { name: t("nav.home"), path: "/" },
@@ -22,62 +31,58 @@ export const Header = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-background border-b border-border">
-      {/* Top bar - date and social */}
-      <div className="border-b border-border/50 bg-muted/30">
-        <div className="container mx-auto px-4 md:px-6 py-2 flex justify-between items-center text-xs text-muted-foreground">
-          <span>{new Date().toLocaleDateString(isRTL ? 'ar-LB' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-          <LanguageToggle />
-        </div>
-      </div>
-
-      {/* Main header */}
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-background/95 backdrop-blur-md shadow-sm'
+          : 'bg-background'
+      }`}
+    >
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center py-6">
-          <Link to="/" className="flex flex-col items-center gap-2 mb-4">
-            <img src={logo} alt="Al Kooz" className="h-14 md:h-16 w-auto" />
-            <div className="text-center">
-              <h1 className="font-serif text-2xl md:text-3xl font-semibold text-primary tracking-wide">
+        <div className={`flex items-center justify-between h-20 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          {/* Logo */}
+          <Link to="/" className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <img src={logo} alt="Al Kooz" className="h-12 w-auto" />
+            <div className={isRTL ? 'text-right' : 'text-left'}>
+              <h1 className="font-display text-xl font-bold text-foreground tracking-tight">
                 {isRTL ? 'الكوز' : 'Al Kooz'}
               </h1>
-              <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">
+              <p className="text-[10px] text-muted-foreground tracking-wider uppercase">
                 {isRTL ? 'الاستثمار في المعرفة' : 'Investing in Knowledge'}
               </p>
             </div>
           </Link>
-        </div>
 
-        {/* Navigation bar */}
-        <nav className="hidden lg:flex items-center justify-center gap-1 border-t border-b border-border py-3">
-          {navLinks.map((link, index) => (
-            <span key={link.path} className="flex items-center">
+          {/* Desktop Navigation */}
+          <nav className={`hidden lg:flex items-center gap-1 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            {navLinks.map((link) => (
               <Link
+                key={link.path}
                 to={link.path}
-                className={`px-4 py-1 text-sm font-medium transition-colors hover:text-primary ${
+                className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
                   location.pathname === link.path
-                    ? "text-primary"
-                    : "text-foreground"
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 }`}
               >
                 {link.name}
               </Link>
-              {index < navLinks.length - 1 && (
-                <span className="text-border">|</span>
-              )}
-            </span>
-          ))}
-        </nav>
+            ))}
+          </nav>
 
-        {/* Mobile Menu Button */}
-        <div className="lg:hidden flex justify-center border-t border-border py-3">
-          <button
-            className="flex items-center gap-2 text-foreground text-sm"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            <span>{isMenuOpen ? (isRTL ? 'إغلاق' : 'Close') : (isRTL ? 'القائمة' : 'Menu')}</span>
-          </button>
+          {/* Right side actions */}
+          <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <LanguageToggle />
+
+            {/* Mobile Menu Button */}
+            <button
+              className="lg:hidden p-2 text-foreground hover:bg-muted rounded-lg transition-colors"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -88,19 +93,20 @@ export const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-background border-t border-border"
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-background border-t border-border overflow-hidden"
           >
-            <nav className="container mx-auto px-4 py-4 flex flex-col items-center gap-2">
+            <nav className="container mx-auto px-4 py-6 flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`text-sm font-medium py-2 px-4 transition-colors hover:text-primary ${
+                  className={`px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 ${
                     location.pathname === link.path
-                      ? "text-primary"
-                      : "text-muted-foreground"
-                  }`}
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  } ${isRTL ? 'text-right' : 'text-left'}`}
                 >
                   {link.name}
                 </Link>
