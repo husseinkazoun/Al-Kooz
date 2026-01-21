@@ -1,30 +1,27 @@
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 export const Hero = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
 
   return (
-    <section className="relative min-h-[90vh] flex items-center gradient-hero overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-sand blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-terracotta blur-3xl" />
-      </div>
-
+    <section className="relative py-20 md:py-28 gradient-hero overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="max-w-4xl">
-          <motion.span
+        <div className="max-w-3xl mx-auto text-center">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-block text-sand text-sm md:text-base font-medium tracking-wider uppercase mb-6"
+            className="mb-6"
           >
-            {t("hero.tagline")}
-          </motion.span>
+            <div className="w-16 h-0.5 bg-primary-foreground/40 mx-auto mb-8" />
+            <span className="text-primary-foreground/70 text-sm tracking-widest uppercase">
+              {t("hero.tagline")}
+            </span>
+          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -36,11 +33,18 @@ export const Hero = () => {
             <span className="italic">{t("hero.titleHighlight")}</span>
           </motion.h1>
 
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="w-16 h-0.5 bg-gold mx-auto my-8"
+          />
+
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-body-large text-primary-foreground/85 mb-10 max-w-2xl"
+            className="text-body-large text-primary-foreground/85 mb-10 max-w-2xl mx-auto"
           >
             {t("hero.description")}
           </motion.p>
@@ -49,7 +53,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap gap-4"
+            className="flex flex-wrap justify-center gap-4"
           >
             <Button asChild size="lg" variant="secondary" className="font-medium">
               <Link to="/about">{t("hero.discoverMission")}</Link>
@@ -60,21 +64,6 @@ export const Hero = () => {
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <ArrowDown className="text-primary-foreground/60" size={24} />
-        </motion.div>
-      </motion.div>
     </section>
   );
 };

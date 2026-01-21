@@ -9,7 +9,8 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
 
   const navLinks = [
     { name: t("nav.home"), path: "/" },
@@ -21,45 +22,62 @@ export const Header = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="Al Kooz" className="h-10 md:h-12 w-auto" />
-            <span className="font-serif text-xl md:text-2xl font-semibold text-primary">
-              Al Kooz
-            </span>
-          </Link>
+    <header className="sticky top-0 z-50 bg-background border-b border-border">
+      {/* Top bar - date and social */}
+      <div className="border-b border-border/50 bg-muted/30">
+        <div className="container mx-auto px-4 md:px-6 py-2 flex justify-between items-center text-xs text-muted-foreground">
+          <span>{new Date().toLocaleDateString(isRTL ? 'ar-LB' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          <LanguageToggle />
+        </div>
+      </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
+      {/* Main header */}
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex flex-col items-center py-6">
+          <Link to="/" className="flex flex-col items-center gap-2 mb-4">
+            <img src={logo} alt="Al Kooz" className="h-14 md:h-16 w-auto" />
+            <div className="text-center">
+              <h1 className="font-serif text-2xl md:text-3xl font-semibold text-primary tracking-wide">
+                {isRTL ? 'الكوز' : 'Al Kooz'}
+              </h1>
+              <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">
+                {isRTL ? 'الاستثمار في المعرفة' : 'Investing in Knowledge'}
+              </p>
+            </div>
+          </Link>
+        </div>
+
+        {/* Navigation bar */}
+        <nav className="hidden lg:flex items-center justify-center gap-1 border-t border-b border-border py-3">
+          {navLinks.map((link, index) => (
+            <span key={link.path} className="flex items-center">
               <Link
-                key={link.path}
                 to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
+                className={`px-4 py-1 text-sm font-medium transition-colors hover:text-primary ${
                   location.pathname === link.path
                     ? "text-primary"
-                    : "text-muted-foreground"
+                    : "text-foreground"
                 }`}
               >
                 {link.name}
               </Link>
-            ))}
-            <LanguageToggle />
-          </nav>
+              {index < navLinks.length - 1 && (
+                <span className="text-border">|</span>
+              )}
+            </span>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <LanguageToggle />
-            <button
-              className="p-2 text-foreground"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+        {/* Mobile Menu Button */}
+        <div className="lg:hidden flex justify-center border-t border-border py-3">
+          <button
+            className="flex items-center gap-2 text-foreground text-sm"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            <span>{isMenuOpen ? (isRTL ? 'إغلاق' : 'Close') : (isRTL ? 'القائمة' : 'Menu')}</span>
+          </button>
         </div>
       </div>
 
@@ -72,13 +90,13 @@ export const Header = () => {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden bg-background border-t border-border"
           >
-            <nav className="container mx-auto px-4 py-4 flex flex-col gap-3">
+            <nav className="container mx-auto px-4 py-4 flex flex-col items-center gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`text-sm font-medium py-2 transition-colors hover:text-primary ${
+                  className={`text-sm font-medium py-2 px-4 transition-colors hover:text-primary ${
                     location.pathname === link.path
                       ? "text-primary"
                       : "text-muted-foreground"

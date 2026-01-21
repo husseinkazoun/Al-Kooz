@@ -1,161 +1,123 @@
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
 import { Users, Target, Lightbulb, Film, FileText, Palette } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const About = () => {
+  const { t } = useTranslation();
+
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="py-24 gradient-hero">
+      <section className="py-16 md:py-20 gradient-hero">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-3xl"
+            className="max-w-3xl mx-auto text-center"
           >
-            <span className="text-sand text-sm font-medium tracking-wider uppercase mb-6 block">
-              About Al Kooz
+            <span className="text-primary-foreground/70 text-xs tracking-widest uppercase">
+              {t("about.aboutAlKooz")}
             </span>
-            <h1 className="heading-display text-primary-foreground mb-6">
-              Who We Are
+            <h1 className="heading-display text-primary-foreground mt-4 mb-6">
+              {t("about.whoWeAre")}
             </h1>
+            <div className="w-16 h-0.5 bg-gold mx-auto my-6" />
             <p className="text-body-large text-primary-foreground/85">
-              Al Kooz was established to fill a dangerous gap in knowledge production. 
-              We are an initiative of independent researchers and cultural actors 
-              dedicated to a single, focused mission: the critical production of knowledge.
+              {t("about.heroDescription")}
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Context Section */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-background border-b border-border">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="max-w-4xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center mb-10"
             >
-              <h2 className="heading-section text-foreground mb-6">
-                The Context: A Region at a Crossroads
+              <span className="category-tag">{t("about.coreChallenge")}</span>
+              <h2 className="heading-section text-foreground mt-6 mb-4">
+                {t("about.contextTitle")}
               </h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  We are living at a moment of profound and volatile transition. The region 
-                  is entering a new, uncertain paradigm of power distribution—a shift that 
-                  is unsettling old hierarchies and creating new social, political, and 
-                  environmental fluctuations.
-                </p>
-                <p>
-                  These are not abstract changes; they have material consequences. Our 
-                  societies are overwhelmed by these forces, which strike at the foundations 
-                  of our collective life.
-                </p>
-                <p>
-                  More than anything, we lack the knowledge needed to navigate this new era. 
-                  This deficit is a critical crisis for social forces who must be equipped 
-                  with the insight needed to shape their own futures, not simply endure them.
-                </p>
-              </div>
+              <div className="w-16 h-0.5 bg-primary/40 mx-auto my-6" />
             </motion.div>
+            
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-secondary rounded-xl p-8"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="space-y-4 text-muted-foreground leading-relaxed"
             >
-              <h3 className="font-serif text-2xl font-medium text-foreground mb-6">
-                The Core Challenge
-              </h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                The vital space for knowledge is currently a void, left wide open by 
-                two diverging and failing trends:
-              </p>
-              <ul className="space-y-4">
-                <li className="flex gap-4">
-                  <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-primary font-medium">1</span>
-                  </span>
-                  <div>
-                    <h4 className="font-medium text-foreground mb-1">Isolated Academia</h4>
-                    <p className="text-muted-foreground text-sm">
-                      An academic sphere that is increasingly isolated and operates as 
-                      a closed circle.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-primary font-medium">2</span>
-                  </span>
-                  <div>
-                    <h4 className="font-medium text-foreground mb-1">Disorganized Information</h4>
-                    <p className="text-muted-foreground text-sm">
-                      A flood of chaotic information marked by post-truth opinion at 
-                      the expense of documented facts.
-                    </p>
-                  </div>
-                </li>
-              </ul>
+              <p>{t("about.contextP1")}</p>
+              <p>{t("about.contextP2")}</p>
+              <p>{t("about.contextP3")}</p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
+              <div className="p-6 border border-border bg-secondary">
+                <span className="text-primary font-medium text-sm">01</span>
+                <h4 className="font-serif text-lg font-medium text-foreground mt-2 mb-2">{t("about.isolatedAcademia")}</h4>
+                <p className="text-muted-foreground text-sm">{t("about.isolatedAcademiaDesc")}</p>
+              </div>
+              <div className="p-6 border border-border bg-secondary">
+                <span className="text-primary font-medium text-sm">02</span>
+                <h4 className="font-serif text-lg font-medium text-foreground mt-2 mb-2">{t("about.disorganizedInfo")}</h4>
+                <p className="text-muted-foreground text-sm">{t("about.disorganizedInfoDesc")}</p>
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Our Approach */}
-      <section className="py-20 gradient-subtle">
+      <section className="py-16 bg-secondary">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-12"
           >
-            <h2 className="heading-section text-foreground mb-4">
-              Our Multi-Disciplinary Approach
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              We envision a new space for knowledge that is structured, factual, and 
-              methodologically sound, while also being accessible and diverse in expression.
+            <span className="category-tag">{t("about.approachTitle")}</span>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
+              {t("about.approachDescription")}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b border-border max-w-4xl mx-auto">
             {[
-              {
-                icon: Users,
-                title: "Independent Researchers",
-                description: "A dedicated group of researchers bringing diverse perspectives and rigorous methodology.",
-              },
-              {
-                icon: Target,
-                title: "Focused Mission",
-                description: "Breaking down conventional barriers of knowledge production without betraying methodological rigor.",
-              },
-              {
-                icon: Lightbulb,
-                title: "Accessible Knowledge",
-                description: "Taking knowledge out of the hands of a 'selected few' while maintaining factual accuracy.",
-              },
+              { icon: Users, titleKey: "about.independentResearchers", descKey: "about.independentResearchersDesc" },
+              { icon: Target, titleKey: "about.focusedMission", descKey: "about.focusedMissionDesc" },
+              { icon: Lightbulb, titleKey: "about.accessibleKnowledge", descKey: "about.accessibleKnowledgeDesc" },
             ].map((item, index) => (
               <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
+                key={item.titleKey}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-card p-8 rounded-lg border border-border text-center"
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className={`p-8 bg-card text-center ${index < 2 ? 'md:border-r border-b md:border-b-0' : ''} border-border`}
               >
-                <item.icon className="w-12 h-12 text-primary mx-auto mb-4" />
-                <h3 className="font-serif text-xl font-medium text-foreground mb-3">
-                  {item.title}
+                <item.icon className="w-8 h-8 text-primary mx-auto mb-4" />
+                <h3 className="font-serif text-lg font-medium text-foreground mb-2">
+                  {t(item.titleKey)}
                 </h3>
-                <p className="text-muted-foreground">{item.description}</p>
+                <p className="text-muted-foreground text-sm">{t(item.descKey)}</p>
               </motion.div>
             ))}
           </div>
@@ -163,58 +125,44 @@ const About = () => {
       </section>
 
       {/* The Multiplier */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-background border-t border-border">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-12"
           >
-            <span className="text-accent text-sm font-medium tracking-wider uppercase mb-4 block">
-              Our Innovation
-            </span>
-            <h2 className="heading-section text-foreground mb-4">
-              The Al Kooz Multiplier
+            <span className="category-tag">{t("about.ourInnovation")}</span>
+            <h2 className="heading-section text-foreground mt-6 mb-4">
+              {t("about.multiplierTitle")}
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              For Al Kooz, a published paper is not an endpoint. It is a potential 
-              beginning—a seed that can grow into multiple accessible formats.
+            <div className="w-16 h-0.5 bg-primary/40 mx-auto my-6" />
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              {t("about.multiplierDescription")}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
-              {
-                icon: Film,
-                title: "Documentary Films",
-                description: "Visual storytelling that brings research to life through compelling narratives.",
-              },
-              {
-                icon: FileText,
-                title: "Explainer Content",
-                description: "Accessible breakdowns that translate complex research for wider audiences.",
-              },
-              {
-                icon: Palette,
-                title: "Artistic Installations",
-                description: "Creative expressions that engage communities through immersive experiences.",
-              },
+              { icon: Film, titleKey: "about.documentaryFilms", descKey: "about.documentaryFilmsDesc" },
+              { icon: FileText, titleKey: "about.explainerContent", descKey: "about.explainerContentDesc" },
+              { icon: Palette, titleKey: "about.artisticInstallations", descKey: "about.artisticInstallationsDesc" },
             ].map((item, index) => (
               <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
+                key={item.titleKey}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-secondary p-8 rounded-lg text-center"
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="p-6 border border-border text-center"
               >
-                <item.icon className="w-12 h-12 text-accent mx-auto mb-4" />
-                <h3 className="font-serif text-xl font-medium text-foreground mb-3">
-                  {item.title}
+                <item.icon className="w-8 h-8 text-gold mx-auto mb-4" />
+                <h3 className="font-serif text-lg font-medium text-foreground mb-2">
+                  {t(item.titleKey)}
                 </h3>
-                <p className="text-muted-foreground">{item.description}</p>
+                <p className="text-muted-foreground text-sm">{t(item.descKey)}</p>
               </motion.div>
             ))}
           </div>
