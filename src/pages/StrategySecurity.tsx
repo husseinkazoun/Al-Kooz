@@ -2,50 +2,19 @@ import { Shield } from "lucide-react";
 import { ResearchPageLayout } from "@/components/research/ResearchPageLayout";
 
 const strategyResearch = [
-  {
-    title: "Power Structures and Regional Transformation",
-    date: "November 2025",
-    excerpt: "Analyzing the shifting dynamics of power distribution in our contemporary era.",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
-  },
-  {
-    title: "Infrastructure as Heritage: Strategic Dimensions",
-    date: "October 2025",
-    excerpt: "Understanding how infrastructure shapes regional development and community resilience.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
-  },
-  {
-    title: "Conflict Resolution and Community Autonomy",
-    date: "September 2025",
-    excerpt: "Exploring pathways to stability through localized governance and heritage preservation.",
-    image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&q=80",
-  },
+  { titleKey: "strategySecurity.research1.title", dateKey: "strategySecurity.research1.date", excerptKey: "strategySecurity.research1.excerpt", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" },
+  { titleKey: "strategySecurity.research2.title", dateKey: "strategySecurity.research2.date", excerptKey: "strategySecurity.research2.excerpt", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" },
+  { titleKey: "strategySecurity.research3.title", dateKey: "strategySecurity.research3.date", excerptKey: "strategySecurity.research3.excerpt", image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&q=80" },
 ];
 
-const focusAreas = [
-  "Power Distribution",
-  "Regional Infrastructure",
-  "Conflict Dynamics",
-  "Heritage Security",
-  "Community Autonomy",
-  "Strategic Resources",
-  "Governance Models",
-  "Regional Stability",
-  "Transformation Pathways",
+const focusAreaKeys = [
+  "strategySecurity.focusAreas.powerDistribution", "strategySecurity.focusAreas.regionalInfrastructure", "strategySecurity.focusAreas.conflictDynamics",
+  "strategySecurity.focusAreas.heritageSecurity", "strategySecurity.focusAreas.communityAutonomy", "strategySecurity.focusAreas.strategicResources",
+  "strategySecurity.focusAreas.governanceModels", "strategySecurity.focusAreas.regionalStability", "strategySecurity.focusAreas.transformationPathways",
 ];
 
-const StrategySecurity = () => {
-  return (
-    <ResearchPageLayout
-      icon={Shield}
-      title="Strategy & Security"
-      subtitle="Research Category"
-      description="Addressing power, infrastructure, conflict, and the strategic dimensions of heritage and regional transformation."
-      iconColor="text-terracotta"
-      research={strategyResearch}
-      focusAreas={focusAreas}
-    />
-  );
-};
+const StrategySecurity = () => (
+  <ResearchPageLayout icon={Shield} titleKey="strategySecurity.title" descriptionKey="strategySecurity.description" iconColor="text-terracotta" research={strategyResearch} focusAreaKeys={focusAreaKeys} />
+);
 
 export default StrategySecurity;

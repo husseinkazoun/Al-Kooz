@@ -2,52 +2,51 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, Calendar, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 interface Research {
   id: number;
-  title: string;
-  category: string;
-  date: string;
-  excerpt: string;
-  content: string;
+  titleKey: string;
+  categoryKey: string;
+  dateKey: string;
+  excerptKey: string;
+  contentKey: string;
   image: string;
 }
 
 const featuredResearch: Research[] = [
   {
     id: 1,
-    title: "The Land and the Idea: Cultivation as Heritage",
-    category: "Philosophy",
-    date: "January 2026",
-    excerpt: "Understanding how agriculture and culture define our collective wealth.",
-    content:
-      "We believe that agriculture and culture are not separate domains; they are two interconnected sides of the same ensemble of assets, the same legacy passed down generationally. Together, they define the true potential of wealth our societies own—not just economically, but socially, ecologically, and intellectually. This foundational paper explores the philosophical underpinnings of this interconnection and its implications for future generations.",
+    titleKey: "featuredResearch.research1.title",
+    categoryKey: "featuredResearch.research1.category",
+    dateKey: "featuredResearch.research1.date",
+    excerptKey: "featuredResearch.research1.excerpt",
+    contentKey: "featuredResearch.research1.content",
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80",
   },
   {
     id: 2,
-    title: "Ecological Resilience in a Changing Region",
-    category: "Agriculture & Environment",
-    date: "December 2025",
-    excerpt: "Pathways to sustainable cultivation and environmental stewardship.",
-    content:
-      "As our region faces unprecedented environmental challenges, this research explores the intersection of traditional agricultural practices and modern ecological science. We examine how communities can build resilience through sustainable land management, water conservation, and the preservation of indigenous farming knowledge. The paper presents case studies from across the region, highlighting successful models of ecological restoration.",
+    titleKey: "featuredResearch.research2.title",
+    categoryKey: "featuredResearch.research2.category",
+    dateKey: "featuredResearch.research2.date",
+    excerptKey: "featuredResearch.research2.excerpt",
+    contentKey: "featuredResearch.research2.content",
     image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80",
   },
   {
     id: 3,
-    title: "Power Structures and Regional Transformation",
-    category: "Strategy & Security",
-    date: "November 2025",
-    excerpt: "Analyzing the shifting dynamics of power in our contemporary era.",
-    content:
-      "The region is entering a new, uncertain paradigm of power distribution—a shift that is unsettling old hierarchies and creating new social, political, and environmental fluctuations. This strategic analysis examines the forces driving these changes, the implications for regional stability, and the pathways communities might take to navigate this transformation while preserving their heritage and autonomy.",
+    titleKey: "featuredResearch.research3.title",
+    categoryKey: "featuredResearch.research3.category",
+    dateKey: "featuredResearch.research3.date",
+    excerptKey: "featuredResearch.research3.excerpt",
+    contentKey: "featuredResearch.research3.content",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
   },
 ];
 
 export const FeaturedResearch = () => {
   const [selectedResearch, setSelectedResearch] = useState<Research | null>(null);
+  const { t } = useTranslation();
 
   return (
     <section className="py-24 gradient-subtle">
@@ -60,14 +59,13 @@ export const FeaturedResearch = () => {
           className="text-center mb-16"
         >
           <span className="text-accent text-sm font-medium tracking-wider uppercase mb-4 block">
-            Latest Publications
+            {t("featuredResearch.latestPublications")}
           </span>
           <h2 className="heading-section text-foreground mb-4">
-            Featured Research
+            {t("featuredResearch.title")}
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Explore our foundational papers that bridge rigorous research with 
-            accessible knowledge for communities across all backgrounds.
+            {t("featuredResearch.description")}
           </p>
         </motion.div>
 
@@ -85,24 +83,24 @@ export const FeaturedResearch = () => {
               <div className="overflow-hidden rounded-lg mb-4">
                 <img
                   src={research.image}
-                  alt={research.title}
+                  alt={t(research.titleKey)}
                   className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="flex items-center gap-3 mb-3 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Tag size={14} />
-                  {research.category}
+                  {t(research.categoryKey)}
                 </span>
                 <span className="flex items-center gap-1">
                   <Calendar size={14} />
-                  {research.date}
+                  {t(research.dateKey)}
                 </span>
               </div>
               <h3 className="font-serif text-xl font-medium text-foreground group-hover:text-primary transition-colors mb-2">
-                {research.title}
+                {t(research.titleKey)}
               </h3>
-              <p className="text-muted-foreground">{research.excerpt}</p>
+              <p className="text-muted-foreground">{t(research.excerptKey)}</p>
             </motion.article>
           ))}
         </div>
@@ -129,7 +127,7 @@ export const FeaturedResearch = () => {
               <div className="relative">
                 <img
                   src={selectedResearch.image}
-                  alt={selectedResearch.title}
+                  alt={t(selectedResearch.titleKey)}
                   className="w-full h-64 object-cover rounded-t-xl"
                 />
                 <button
@@ -143,21 +141,21 @@ export const FeaturedResearch = () => {
                 <div className="flex items-center gap-3 mb-4 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Tag size={14} />
-                    {selectedResearch.category}
+                    {t(selectedResearch.categoryKey)}
                   </span>
                   <span className="flex items-center gap-1">
                     <Calendar size={14} />
-                    {selectedResearch.date}
+                    {t(selectedResearch.dateKey)}
                   </span>
                 </div>
                 <h2 className="font-serif text-3xl font-medium text-foreground mb-6">
-                  {selectedResearch.title}
+                  {t(selectedResearch.titleKey)}
                 </h2>
                 <p className="text-foreground/80 leading-relaxed mb-8">
-                  {selectedResearch.content}
+                  {t(selectedResearch.contentKey)}
                 </p>
                 <Button className="gap-2">
-                  Read Full Paper <ExternalLink size={16} />
+                  {t("featuredResearch.readFullPaper")} <ExternalLink size={16} />
                 </Button>
               </div>
             </motion.div>

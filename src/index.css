@@ -114,8 +114,22 @@
     font-family: 'Inter', sans-serif;
   }
 
+  /* RTL Support for Arabic */
+  html[dir="rtl"] body {
+    font-family: 'Cairo', 'Inter', sans-serif;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Cormorant Garamond', serif;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] h5,
+  html[dir="rtl"] h6 {
+    font-family: 'Cairo', serif;
   }
 }
 
@@ -125,9 +139,17 @@
     font-family: 'Cormorant Garamond', serif;
   }
 
+  html[dir="rtl"] .heading-display {
+    font-family: 'Cairo', serif;
+  }
+
   .heading-section {
     @apply text-3xl md:text-4xl font-medium;
     font-family: 'Cormorant Garamond', serif;
+  }
+
+  html[dir="rtl"] .heading-section {
+    font-family: 'Cairo', serif;
   }
 
   .text-body-large {
@@ -148,5 +170,10 @@
 
   .hover-lift {
     @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  /* RTL-specific utilities */
+  html[dir="rtl"] .font-serif {
+    font-family: 'Cairo', serif;
   }
 }

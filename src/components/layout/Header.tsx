@@ -2,20 +2,23 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import logo from "@/assets/al-kooz-logo.jpg";
-
-const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "Philosophy", path: "/philosophy" },
-  { name: "Agriculture & Environment", path: "/agriculture-environment" },
-  { name: "Strategy & Security", path: "/strategy-security" },
-  { name: "About", path: "/about" },
-  { name: "Contact", path: "/contact" },
-];
+import { LanguageToggle } from "@/components/LanguageToggle";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const { t } = useTranslation();
+
+  const navLinks = [
+    { name: t("nav.home"), path: "/" },
+    { name: t("nav.philosophy"), path: "/philosophy" },
+    { name: t("nav.agricultureEnvironment"), path: "/agriculture-environment" },
+    { name: t("nav.strategySecurity"), path: "/strategy-security" },
+    { name: t("nav.about"), path: "/about" },
+    { name: t("nav.contact"), path: "/contact" },
+  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -43,16 +46,20 @@ export const Header = () => {
                 {link.name}
               </Link>
             ))}
+            <LanguageToggle />
           </nav>
 
           {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 text-foreground"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <LanguageToggle />
+            <button
+              className="p-2 text-foreground"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
