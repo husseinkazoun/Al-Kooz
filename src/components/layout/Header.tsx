@@ -42,7 +42,7 @@ export const Header = () => {
         <div className={`flex items-center justify-between h-20 ${isRTL ? 'flex-row-reverse' : ''}`}>
           {/* Logo */}
           <Link to="/" className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-            <img src={logo} alt="Al Kooz" className="h-12 w-auto" />
+            <img src={logo} alt="Al Kooz" className="h-12 w-auto" style={{ filter: 'sepia(100%) saturate(300%) brightness(90%) hue-rotate(160deg)' }} />
             <div className={isRTL ? 'text-right' : 'text-left'}>
               <h1 className="font-display text-xl font-bold text-foreground tracking-tight">
                 {isRTL ? 'الكوز' : 'Al Kooz'}

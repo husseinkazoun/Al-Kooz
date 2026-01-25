@@ -23,7 +23,7 @@ export const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <div className={`flex items-center gap-3 mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
-              <img src={logo} alt="Al Kooz" className="h-12 w-auto brightness-200" />
+              <img src={logo} alt="Al Kooz" className="h-12 w-auto" style={{ filter: 'brightness(200%) sepia(100%) saturate(300%) hue-rotate(160deg)' }} />
               <div>
                 <h3 className="font-display text-2xl font-bold">
                   {isRTL ? 'الكوز' : 'Al Kooz'}
