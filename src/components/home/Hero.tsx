@@ -133,7 +133,7 @@ export const Hero = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.7 + index * 0.1 }}
-                  className={`flex items-center gap-5 p-6 rounded-2xl transition-all duration-300 hover:bg-primary-foreground/10 backdrop-blur-sm border border-transparent hover:border-primary-foreground/20 ${isRTL ? 'flex-row-reverse' : ''}`}
+                  className={`flex items-center gap-5 p-6 rounded-2xl transition-all duration-300 bg-transparent hover:bg-primary-foreground/5 border border-primary-foreground/10 hover:border-primary-foreground/30 ${isRTL ? 'flex-row-reverse' : ''}`}
                 >
                   {/* Icon container */}
                   <div className="relative flex-shrink-0">
