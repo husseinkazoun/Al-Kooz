@@ -4,7 +4,6 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import logo from "@/assets/al-kooz-logo.jpg";
-import pattern from "@/assets/alkoz-pattern.png";
 import { LanguageToggle } from "@/components/LanguageToggle";
 
 export const Header = () => {
@@ -43,17 +42,7 @@ export const Header = () => {
         <div className={`flex items-center justify-between h-20 ${isRTL ? 'flex-row-reverse' : ''}`}>
           {/* Logo */}
           <Link to="/" className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-            <div className="relative">
-              <div 
-                className="absolute inset-0 -m-1 rounded-lg opacity-20"
-                style={{
-                  backgroundImage: `url(${pattern})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                }}
-              />
-              <img src={logo} alt="Al Kooz" className="h-12 w-auto relative z-10" />
-            </div>
+            <img src={logo} alt="Al Kooz" className="h-12 w-auto" />
             <div className={isRTL ? 'text-right' : 'text-left'}>
               <h1 className="font-display text-xl font-bold text-foreground tracking-tight">
                 {isRTL ? 'الكوز' : 'Al Kooz'}
