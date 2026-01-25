@@ -4,103 +4,103 @@
 
 @layer base {
   :root {
-    /* Orange & Amber Theme - Matching ALKOZ Pattern */
-    --background: 30 50% 98%;
-    --foreground: 20 60% 15%;
+    /* Teal & Navy Theme - Matching ALKOZ Pattern */
+    --background: 180 35% 97%;
+    --foreground: 235 55% 20%;
 
-    --card: 30 40% 99%;
-    --card-foreground: 20 60% 15%;
+    --card: 180 30% 99%;
+    --card-foreground: 235 55% 20%;
 
-    --popover: 30 40% 99%;
-    --popover-foreground: 20 60% 15%;
+    --popover: 180 30% 99%;
+    --popover-foreground: 235 55% 20%;
 
-    /* Deep orange - from pattern */
-    --primary: 20 85% 50%;
-    --primary-foreground: 40 100% 97%;
+    /* Deep navy - from pattern */
+    --primary: 235 55% 28%;
+    --primary-foreground: 180 45% 90%;
 
-    /* Light amber - warm background */
-    --secondary: 35 60% 94%;
-    --secondary-foreground: 20 60% 15%;
+    /* Light teal - from pattern background */
+    --secondary: 180 40% 92%;
+    --secondary-foreground: 235 55% 20%;
 
-    --muted: 30 40% 92%;
-    --muted-foreground: 20 40% 40%;
+    --muted: 180 30% 90%;
+    --muted-foreground: 235 30% 40%;
 
-    /* Golden amber accent - from pattern icon */
-    --accent: 40 90% 55%;
-    --accent-foreground: 20 60% 15%;
+    /* Teal accent - from pattern background */
+    --accent: 180 50% 60%;
+    --accent-foreground: 235 55% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 30% 85%;
-    --input: 30 30% 85%;
-    --ring: 20 85% 50%;
+    --border: 180 25% 85%;
+    --input: 180 25% 85%;
+    --ring: 235 55% 28%;
 
     --radius: 0.5rem;
 
-    /* Custom colors - Orange & Amber palette */
-    --orange: 20 85% 50%;
-    --orange-light: 25 80% 60%;
-    --orange-dark: 15 90% 42%;
-    --amber: 40 90% 55%;
-    --amber-light: 45 85% 65%;
-    --amber-dark: 35 95% 45%;
-    --cream: 35 50% 97%;
-    --sand: 30 35% 92%;
-    --sand-light: 35 25% 96%;
+    /* Custom colors - Teal & Navy palette */
+    --teal: 180 50% 60%;
+    --teal-light: 180 45% 75%;
+    --teal-dark: 180 45% 50%;
+    --navy: 235 55% 28%;
+    --navy-light: 235 45% 38%;
+    --navy-dark: 235 60% 20%;
+    --cream: 180 20% 97%;
+    --sand: 180 20% 92%;
+    --sand-light: 180 15% 96%;
 
-    /* Gradients - orange & amber */
-    --gradient-hero: linear-gradient(135deg, hsl(20 85% 50% / 0.97), hsl(15 90% 42% / 0.95));
-    --gradient-subtle: linear-gradient(180deg, hsl(35 60% 94%), hsl(30 50% 98%));
-    --gradient-card: linear-gradient(145deg, hsl(30 40% 99%), hsl(35 30% 96%));
+    /* Gradients - teal & navy */
+    --gradient-hero: linear-gradient(135deg, hsl(235 55% 28% / 0.97), hsl(235 60% 20% / 0.95));
+    --gradient-subtle: linear-gradient(180deg, hsl(180 40% 92%), hsl(180 35% 97%));
+    --gradient-card: linear-gradient(145deg, hsl(180 30% 99%), hsl(180 25% 96%));
 
-    --sidebar-background: 30 40% 97%;
-    --sidebar-foreground: 20 60% 15%;
-    --sidebar-primary: 20 85% 50%;
-    --sidebar-primary-foreground: 40 100% 97%;
-    --sidebar-accent: 35 50% 92%;
-    --sidebar-accent-foreground: 20 60% 15%;
-    --sidebar-border: 30 30% 85%;
-    --sidebar-ring: 20 85% 50%;
+    --sidebar-background: 180 30% 97%;
+    --sidebar-foreground: 235 55% 20%;
+    --sidebar-primary: 235 55% 28%;
+    --sidebar-primary-foreground: 180 45% 90%;
+    --sidebar-accent: 180 35% 92%;
+    --sidebar-accent-foreground: 235 55% 20%;
+    --sidebar-border: 180 25% 85%;
+    --sidebar-ring: 235 55% 28%;
   }
 
   .dark {
-    --background: 20 50% 8%;
-    --foreground: 35 50% 90%;
+    --background: 235 50% 8%;
+    --foreground: 180 40% 90%;
 
-    --card: 20 45% 10%;
-    --card-foreground: 35 50% 90%;
+    --card: 235 45% 10%;
+    --card-foreground: 180 40% 90%;
 
-    --popover: 20 45% 10%;
-    --popover-foreground: 35 50% 90%;
+    --popover: 235 45% 10%;
+    --popover-foreground: 180 40% 90%;
 
-    --primary: 25 80% 55%;
-    --primary-foreground: 20 50% 8%;
+    --primary: 180 50% 55%;
+    --primary-foreground: 235 50% 8%;
 
-    --secondary: 20 40% 15%;
-    --secondary-foreground: 35 50% 90%;
+    --secondary: 235 40% 15%;
+    --secondary-foreground: 180 40% 90%;
 
-    --muted: 20 35% 18%;
-    --muted-foreground: 35 30% 55%;
+    --muted: 235 35% 18%;
+    --muted-foreground: 180 25% 55%;
 
-    --accent: 40 85% 50%;
-    --accent-foreground: 20 50% 8%;
+    --accent: 180 55% 50%;
+    --accent-foreground: 235 50% 8%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 35 50% 90%;
+    --destructive-foreground: 180 40% 90%;
 
-    --border: 20 35% 20%;
-    --input: 20 35% 20%;
-    --ring: 25 80% 55%;
+    --border: 235 35% 20%;
+    --input: 235 35% 20%;
+    --ring: 180 50% 55%;
 
-    --sidebar-background: 20 45% 10%;
-    --sidebar-foreground: 35 50% 90%;
-    --sidebar-primary: 25 80% 55%;
-    --sidebar-primary-foreground: 20 50% 8%;
-    --sidebar-accent: 20 40% 15%;
-    --sidebar-accent-foreground: 35 50% 90%;
-    --sidebar-border: 20 35% 20%;
-    --sidebar-ring: 25 80% 55%;
+    --sidebar-background: 235 45% 10%;
+    --sidebar-foreground: 180 40% 90%;
+    --sidebar-primary: 180 50% 55%;
+    --sidebar-primary-foreground: 235 50% 8%;
+    --sidebar-accent: 235 40% 15%;
+    --sidebar-accent-foreground: 180 40% 90%;
+    --sidebar-border: 235 35% 20%;
+    --sidebar-ring: 180 50% 55%;
   }
 }
 
