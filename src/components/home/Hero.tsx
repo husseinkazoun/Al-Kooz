@@ -74,7 +74,7 @@ export const Hero = () => {
             >
               {t("hero.title")}
               <br />
-              <span className="text-accent drop-shadow-[0_0_30px_hsl(var(--accent)/0.5)]">{t("hero.titleHighlight")}</span>
+              <span className="text-accent">{t("hero.titleHighlight")}</span>
             </motion.h1>
 
             <motion.p
