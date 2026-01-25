@@ -47,7 +47,7 @@ export const Hero = () => {
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary-foreground/10 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${isRTL ? 'lg:grid-flow-dense' : ''}`}>
+        <div className={`max-w-4xl mx-auto ${isRTL ? 'lg:grid-flow-dense' : ''}`}>
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, x: isRTL ? 30 : -30 }}
@@ -110,28 +110,6 @@ export const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* Logo / Visual Element */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className={`flex justify-center lg:justify-end ${isRTL ? 'lg:justify-start lg:col-start-1' : ''}`}
-          >
-            <div className="relative">
-              {/* Decorative ring */}
-              <div className="absolute inset-0 -m-8 border-2 border-accent/30 rounded-full animate-pulse" />
-              <div className="absolute inset-0 -m-16 border border-primary-foreground/10 rounded-full" />
-
-              {/* Main visual container */}
-              <div className="w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full bg-gradient-to-br from-primary-foreground/10 to-accent/20 backdrop-blur-sm flex items-center justify-center border border-primary-foreground/20">
-                <div className="text-center">
-                  <span className="text-8xl md:text-9xl font-bold text-primary-foreground/90 font-arabic">
-                    الكوز
-                  </span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
 
         {/* Research Pillars - Clickable with hover circles */}
