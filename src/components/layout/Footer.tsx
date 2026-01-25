@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Mail } from "lucide-react";
 import logo from "@/assets/al-kooz-logo.jpg";
+import pattern from "@/assets/alkoz-pattern.png";
 
 export const Footer = () => {
   const { t, i18n } = useTranslation();
@@ -23,7 +24,17 @@ export const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <div className={`flex items-center gap-3 mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
-              <img src={logo} alt="Al Kooz" className="h-12 w-auto brightness-200" />
+              <div className="relative">
+                <div 
+                  className="absolute inset-0 -m-1 rounded-lg opacity-30"
+                  style={{
+                    backgroundImage: `url(${pattern})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                  }}
+                />
+                <img src={logo} alt="Al Kooz" className="h-12 w-auto relative z-10 brightness-200" />
+              </div>
               <div>
                 <h3 className="font-display text-2xl font-bold">
                   {isRTL ? 'الكوز' : 'Al Kooz'}
