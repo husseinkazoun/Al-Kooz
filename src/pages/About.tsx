@@ -23,7 +23,7 @@ const About = () => {
             <h1 className="heading-display text-primary-foreground mt-4 mb-6">
               {t("about.whoWeAre")}
             </h1>
-            <div className="w-16 h-0.5 bg-gold mx-auto my-6" />
+            <div className="w-16 h-0.5 bg-accent mx-auto my-6" />
             <p className="text-body-large text-primary-foreground/85">
               {t("about.heroDescription")}
             </p>
@@ -158,7 +158,7 @@ const About = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="p-6 border border-border text-center"
               >
-                <item.icon className="w-8 h-8 text-gold mx-auto mb-4" />
+                <item.icon className="w-8 h-8 text-accent mx-auto mb-4" />
                 <h3 className="font-serif text-lg font-medium text-foreground mb-2">
                   {t(item.titleKey)}
                 </h3>

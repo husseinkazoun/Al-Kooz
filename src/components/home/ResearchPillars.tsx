@@ -33,9 +33,9 @@ export const ResearchPillars = () => {
       titleKey: "pillars.strategySecurity.title",
       descriptionKey: "pillars.strategySecurity.description",
       path: "/strategy-security",
-      gradient: "from-earth/20 to-earth/5",
-      iconBg: "bg-earth/10",
-      iconColor: "text-earth",
+      gradient: "from-primary/20 to-primary/5",
+      iconBg: "bg-primary/10",
+      iconColor: "text-primary",
       size: "normal",
     },
   ];

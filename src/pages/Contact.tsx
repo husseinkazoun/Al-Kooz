@@ -40,7 +40,7 @@ const Contact = () => {
             <h1 className="heading-display text-primary-foreground mt-4 mb-6">
               {t("contact.contactUs")}
             </h1>
-            <div className="w-16 h-0.5 bg-gold mx-auto my-6" />
+            <div className="w-16 h-0.5 bg-accent mx-auto my-6" />
             <p className="text-body-large text-primary-foreground/85">
               {t("contact.heroDescription")}
             </p>
