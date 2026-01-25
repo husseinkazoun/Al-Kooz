@@ -26,7 +26,7 @@ export const Footer = () => {
             <div className={`flex items-center gap-3 mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
               <div className="relative">
                 <div 
-                  className="absolute inset-0 -m-1 rounded-lg opacity-30"
+                  className="absolute inset-0 -m-2 rounded-lg opacity-50"
                   style={{
                     backgroundImage: `url(${pattern})`,
                     backgroundSize: 'cover',
