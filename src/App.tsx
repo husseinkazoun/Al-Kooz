@@ -9,6 +9,8 @@ import Contact from "./pages/Contact";
 import Philosophy from "./pages/Philosophy";
 import AgricultureEnvironment from "./pages/AgricultureEnvironment";
 import StrategySecurity from "./pages/StrategySecurity";
+import Research from "./pages/Research";
+import Sources from "./pages/Sources";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +28,8 @@ const App = () => (
           <Route path="/philosophy" element={<Philosophy />} />
           <Route path="/agriculture-environment" element={<AgricultureEnvironment />} />
           <Route path="/strategy-security" element={<StrategySecurity />} />
+          <Route path="/research" element={<Research />} />
+          <Route path="/sources" element={<Sources />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -8,6 +8,8 @@ export const Footer = () => {
   const isRTL = i18n.language === 'ar';
 
   const navLinks = [
+    { name: t("nav.research"), path: "/research" },
+    { name: t("nav.sources"), path: "/sources" },
     { name: t("nav.philosophy"), path: "/philosophy" },
     { name: t("nav.agricultureEnvironment"), path: "/agriculture-environment" },
     { name: t("nav.strategySecurity"), path: "/strategy-security" },

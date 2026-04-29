@@ -4,6 +4,8 @@
     "philosophy": "Philosophy",
     "agricultureEnvironment": "Agriculture & Environment",
     "strategySecurity": "Strategy & Security",
+    "research": "Research",
+    "sources": "Sources",
     "about": "About",
     "contact": "Contact"
   },
@@ -34,31 +36,11 @@
     "exploreResearch": "Explore Research"
   },
   "featuredResearch": {
-    "latestPublications": "Latest Publications",
-    "title": "Featured Research",
-    "description": "Explore our foundational papers that bridge rigorous research with accessible knowledge for communities across all backgrounds.",
-    "readFullPaper": "Read Full Paper",
-    "research1": {
-      "title": "The Land and the Idea: Cultivation as Heritage",
-      "category": "Philosophy",
-      "date": "January 2026",
-      "excerpt": "Understanding how agriculture and culture define our collective wealth.",
-      "content": "We believe that agriculture and culture are not separate domains; they are two interconnected sides of the same ensemble of assets, the same legacy passed down generationally. Together, they define the true potential of wealth our societies own—not just economically, but socially, ecologically, and intellectually. This foundational paper explores the philosophical underpinnings of this interconnection and its implications for future generations."
-    },
-    "research2": {
-      "title": "Ecological Resilience in a Changing Region",
-      "category": "Agriculture & Environment",
-      "date": "December 2025",
-      "excerpt": "Pathways to sustainable cultivation and environmental stewardship.",
-      "content": "As our region faces unprecedented environmental challenges, this research explores the intersection of traditional agricultural practices and modern ecological science. We examine how communities can build resilience through sustainable land management, water conservation, and the preservation of indigenous farming knowledge. The paper presents case studies from across the region, highlighting successful models of ecological restoration."
-    },
-    "research3": {
-      "title": "Power Structures and Regional Transformation",
-      "category": "Strategy & Security",
-      "date": "November 2025",
-      "excerpt": "Analyzing the shifting dynamics of power in our contemporary era.",
-      "content": "The region is entering a new, uncertain paradigm of power distribution—a shift that is unsettling old hierarchies and creating new social, political, and environmental fluctuations. This strategic analysis examines the forces driving these changes, the implications for regional stability, and the pathways communities might take to navigate this transformation while preserving their heritage and autonomy."
-    }
+    "currentResearch": "Current Research",
+    "title": "Research Proposals",
+    "description": "Explore our active research proposals grounded in archival evidence and the Al Kooz historical database.",
+    "researchProposal": "Research Proposal",
+    "availableInEnglish": "Available in English"
   },
   "mission": {
     "ourVision": "Our Vision",
@@ -76,7 +58,6 @@
     "contextP2": "These are not abstract changes; they have material consequences. Our societies are overwhelmed by these forces, which strike at the foundations of our collective life.",
     "contextP3": "More than anything, we lack the knowledge needed to navigate this new era. This deficit is a critical crisis for social forces who must be equipped with the insight needed to shape their own futures, not simply endure them.",
     "coreChallenge": "The Core Challenge",
-    "coreChallengeDesc": "The vital space for knowledge is currently a void, left wide open by two diverging and failing trends:",
     "isolatedAcademia": "Isolated Academia",
     "isolatedAcademiaDesc": "An academic sphere that is increasingly isolated and operates as a closed circle.",
     "disorganizedInfo": "Disorganized Information",
@@ -97,7 +78,17 @@
     "explainerContent": "Explainer Content",
     "explainerContentDesc": "Accessible breakdowns that translate complex research for wider audiences.",
     "artisticInstallations": "Artistic Installations",
-    "artisticInstallationsDesc": "Creative expressions that engage communities through immersive experiences."
+    "artisticInstallationsDesc": "Creative expressions that engage communities through immersive experiences.",
+    "teamTitle": "Our Team",
+    "teamDescription": "Al Kooz is built by a team of independent researchers working across disciplines.",
+    "methodologyTitle": "Our Methodology",
+    "methodologyDescription": "Every entry in the Al Kooz database follows a structured 10-field schema designed for consistency, traceability, and cross-referencing.",
+    "taxonomyTitle": "Reference Code Taxonomy",
+    "taxonomyDescription": "Entries are classified using a cross-disciplinary code system spanning three domains. Entries that belong equally to two categories receive a composite dual-category code.",
+    "taxonomyNote": "Al Kooz research spans overlapping historical categories. Many entries sit at the intersection of multiple domains.",
+    "domainAgriculture": "Agriculture & Environment",
+    "domainPolitics": "Politics",
+    "domainSocioculture": "Socio-culture"
   },
   "contact": {
     "getInTouch": "Get in Touch",
@@ -125,105 +116,42 @@
   },
   "researchPage": {
     "researchCategory": "Research Category",
-    "focusAreas": "Focus Areas",
-    "focusAreasDescription": "Our research in this category explores interconnected themes that contribute to a deeper understanding of our collective heritage.",
-    "latestResearch": "Latest Research",
-    "latestResearchDescription": "Explore our published papers and ongoing investigations in this field."
+    "researchThemes": "Research Themes",
+    "themesDescription": "Our database entries in this domain are classified using the following cross-disciplinary categories.",
+    "pillarNote": "Al Kooz research spans overlapping historical categories. Many entries sit at the intersection of multiple domains."
   },
   "philosophy": {
     "title": "Philosophy",
-    "description": "Investigating the conceptual, ethical, and existential foundations that shape our societies and their critical relation to land, identity, and the future.",
-    "research1": {
-      "title": "The Land and the Idea: Cultivation as Heritage",
-      "date": "January 2026",
-      "excerpt": "Understanding how agriculture and culture define our collective wealth and identity."
-    },
-    "research2": {
-      "title": "Existential Foundations of Regional Identity",
-      "date": "December 2025",
-      "excerpt": "Exploring the philosophical roots that shape collective consciousness and community bonds."
-    },
-    "research3": {
-      "title": "Ethics of Inheritance: Responsibility Across Generations",
-      "date": "November 2025",
-      "excerpt": "Examining our moral obligations to preserve and activate cultural legacies."
-    },
-    "focusAreas": {
-      "conceptualFoundations": "Conceptual Foundations",
-      "ethicalFrameworks": "Ethical Frameworks",
-      "existentialPhilosophy": "Existential Philosophy",
-      "identityLand": "Identity & Land",
-      "culturalEpistemology": "Cultural Epistemology",
-      "generationalResponsibility": "Generational Responsibility",
-      "criticalTheory": "Critical Theory",
-      "phenomenologyPlace": "Phenomenology of Place",
-      "heritageEthics": "Heritage Ethics"
-    }
+    "description": "Investigating the conceptual, ethical, and existential foundations that shape our societies and their critical relation to land, identity, and the future."
   },
   "agricultureEnvironment": {
     "title": "Agriculture & Environment",
-    "description": "Exploring our fundamental relationship with the land, the pathways to ecological resilience, and the political economy of cultivation and sustainability.",
-    "research1": {
-      "title": "Ecological Resilience in a Changing Region",
-      "date": "December 2025",
-      "excerpt": "Pathways to sustainable cultivation and environmental stewardship through traditional knowledge."
-    },
-    "research2": {
-      "title": "Water, Land, and Community: A Political Economy",
-      "date": "November 2025",
-      "excerpt": "Analyzing the intersection of resource management and social organization."
-    },
-    "research3": {
-      "title": "Indigenous Farming Knowledge: Preservation & Revival",
-      "date": "October 2025",
-      "excerpt": "Documenting traditional agricultural practices and their modern applications."
-    },
-    "focusAreas": {
-      "ecologicalResilience": "Ecological Resilience",
-      "politicalEconomyLand": "Political Economy of Land",
-      "sustainableCultivation": "Sustainable Cultivation",
-      "waterManagement": "Water Management",
-      "indigenousKnowledge": "Indigenous Knowledge",
-      "climateAdaptation": "Climate Adaptation",
-      "foodSovereignty": "Food Sovereignty",
-      "biodiversityConservation": "Biodiversity Conservation",
-      "ruralDevelopment": "Rural Development"
-    }
+    "description": "Exploring our fundamental relationship with the land, the pathways to ecological resilience, and the political economy of cultivation and sustainability."
   },
   "strategySecurity": {
     "title": "Strategy & Security",
-    "description": "Addressing power, infrastructure, conflict, and the strategic dimensions of heritage and regional transformation.",
-    "research1": {
-      "title": "Power Structures and Regional Transformation",
-      "date": "November 2025",
-      "excerpt": "Analyzing the shifting dynamics of power distribution in our contemporary era."
-    },
-    "research2": {
-      "title": "Infrastructure as Heritage: Strategic Dimensions",
-      "date": "October 2025",
-      "excerpt": "Understanding how infrastructure shapes regional development and community resilience."
-    },
-    "research3": {
-      "title": "Conflict Resolution and Community Autonomy",
-      "date": "September 2025",
-      "excerpt": "Exploring pathways to stability through localized governance and heritage preservation."
-    },
-    "focusAreas": {
-      "powerDistribution": "Power Distribution",
-      "regionalInfrastructure": "Regional Infrastructure",
-      "conflictDynamics": "Conflict Dynamics",
-      "heritageSecurity": "Heritage Security",
-      "communityAutonomy": "Community Autonomy",
-      "strategicResources": "Strategic Resources",
-      "governanceModels": "Governance Models",
-      "regionalStability": "Regional Stability",
-      "transformationPathways": "Transformation Pathways"
-    }
+    "description": "Addressing power, infrastructure, conflict, and the strategic dimensions of heritage and regional transformation."
+  },
+  "research": {
+    "pageTitle": "Research",
+    "pageDescription": "Active research proposals grounded in archival evidence and the Al Kooz historical database.",
+    "statusProposal": "Research Proposal",
+    "statusPublished": "Published",
+    "statusComingSoon": "Coming Soon",
+    "themes": "Themes",
+    "sourceBasis": "Source Basis",
+    "keyCitations": "Key Citations"
+  },
+  "sources": {
+    "pageTitle": "Sources",
+    "pageDescription": "Academic sources underpinning Al Kooz Phase 1 research, compiled by Karen M. Murad (May 2024).",
+    "primarySources": "Primary Sources",
+    "secondarySources": "Secondary Sources",
+    "books": "Books",
+    "articles": "Articles & Dissertations"
   },
   "footer": {
     "tagline": "Investing in Knowledge, Harnessing Our Legacies. A new space for critical knowledge production—structured, factual, and accessible.",
-    "researchAreas": "Research Areas",
-    "quickLinks": "Quick Links",
     "aboutUs": "About Us",
     "copyright": "© {{year}} Al Kooz. All rights reserved."
   }

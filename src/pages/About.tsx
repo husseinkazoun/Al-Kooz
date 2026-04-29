@@ -1,10 +1,19 @@
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Users, Target, Lightbulb, Film, FileText, Palette } from "lucide-react";
+import { Users, Target, Lightbulb, Film, FileText, Palette, Database, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { teamMembers } from "@/data/team";
+import { databaseFields, taxonomyCategories } from "@/data/methodology";
 
 const About = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language === "ar" ? "ar" : "en";
+
+  const domainGroups = [
+    { key: "domainAgriculture", domain: "agriculture" as const },
+    { key: "domainPolitics", domain: "politics" as const },
+    { key: "domainSocioculture", domain: "socioculture" as const },
+  ];
 
   return (
     <Layout>
@@ -48,7 +57,7 @@ const About = () => {
               </h2>
               <div className="w-16 h-0.5 bg-primary/40 mx-auto my-6" />
             </motion.div>
-            
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -124,8 +133,147 @@ const About = () => {
         </div>
       </section>
 
+      {/* Team Section */}
+      <section className="py-16 bg-background border-b border-border">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <span className="category-tag">{t("about.teamTitle")}</span>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
+              {t("about.teamDescription")}
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {teamMembers.map((member, index) => (
+              <motion.div
+                key={member.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="p-6 border border-border bg-secondary"
+              >
+                <h4 className="font-serif text-lg font-medium text-foreground mb-1">
+                  {member.name[lang]}
+                </h4>
+                <p className="text-primary text-sm font-medium mb-3">
+                  {member.role[lang]}
+                </p>
+                <p className="text-muted-foreground text-sm mb-2">
+                  {member.researchFocus[lang]}
+                </p>
+                <p className="text-xs text-muted-foreground/70">
+                  {member.languages.join(" · ")}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Methodology Section */}
+      <section className="py-16 bg-secondary">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <span className="category-tag flex items-center gap-2 justify-center">
+              <Database size={12} />
+              {t("about.methodologyTitle")}
+            </span>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
+              {t("about.methodologyDescription")}
+            </p>
+          </motion.div>
+
+          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+            {databaseFields.map((field, index) => (
+              <motion.div
+                key={field.id}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, delay: index * 0.03 }}
+                className="p-4 border border-border bg-card"
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="font-mono text-xs text-primary font-semibold">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h4 className="font-serif text-sm font-medium text-foreground">
+                    {field.name[lang]}
+                  </h4>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {field.description[lang]}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Taxonomy Section */}
+      <section className="py-16 bg-background border-b border-border">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <span className="category-tag flex items-center gap-2 justify-center">
+              <Tag size={12} />
+              {t("about.taxonomyTitle")}
+            </span>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
+              {t("about.taxonomyDescription")}
+            </p>
+          </motion.div>
+
+          <div className="max-w-4xl mx-auto space-y-8">
+            {domainGroups.map((group) => {
+              const cats = taxonomyCategories.filter((c) => c.domain === group.domain);
+              return (
+                <div key={group.domain}>
+                  <h4 className="font-serif text-sm font-medium text-foreground mb-3 uppercase tracking-wider">
+                    {t(`about.${group.key}`)}
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {cats.map((cat) => (
+                      <span
+                        key={cat.code}
+                        className="px-3 py-1.5 bg-secondary text-foreground text-sm border border-border"
+                      >
+                        <span className="font-mono text-xs text-primary mr-2">{cat.code}</span>
+                        {cat.label[lang]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="text-center text-xs text-muted-foreground mt-8 max-w-xl mx-auto italic">
+            {t("about.taxonomyNote")}
+          </p>
+        </div>
+      </section>
+
       {/* The Multiplier */}
-      <section className="py-16 bg-background border-t border-border">
+      <section className="py-16 bg-secondary border-t border-border">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

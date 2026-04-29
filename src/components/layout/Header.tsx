@@ -26,6 +26,8 @@ export const Header = () => {
     { name: t("nav.philosophy"), path: "/philosophy" },
     { name: t("nav.agricultureEnvironment"), path: "/agriculture-environment" },
     { name: t("nav.strategySecurity"), path: "/strategy-security" },
+    { name: t("nav.research"), path: "/research" },
+    { name: t("nav.sources"), path: "/sources" },
     { name: t("nav.about"), path: "/about" },
     { name: t("nav.contact"), path: "/contact" },
   ];
